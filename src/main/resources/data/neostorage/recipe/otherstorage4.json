@@ -9,7 +9,7 @@
     "D": "minecraft:sand",
     "A": "minecraft:red_sand",
     "C": "minecraft:copper_ingot",
-    "@": "neostorage:otherstorage1",
+    "@": { "neoforge:ingredient_type": "neostorage:empty_storage", "item": "neostorage:otherstorage1" },
     "$": "minecraft:piston"
   },
   "result": {

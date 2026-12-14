@@ -1,5 +1,7 @@
 package com.ryu.minecraft.mod.neoforge.neostorage.inventory.data;
 
+import java.util.List;
+
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
 import net.minecraft.world.inventory.ContainerData;
@@ -9,11 +11,17 @@ public class StorageMenuData {
     private final Container container;
     private final ContainerData dataMultiple;
     private final TagKey<Item> filterTag;
+    private final List<TagKey<Item>> allowedTags;
     
-    public StorageMenuData(Container pContainer, ContainerData pDataMultiple, TagKey<Item> pFilterTag) {
+    public StorageMenuData(Container pContainer, ContainerData pDataMultiple, TagKey<Item> pFilterTag, List<TagKey<Item>> pAllowedTags) {
         this.container = pContainer;
         this.dataMultiple = pDataMultiple;
         this.filterTag = pFilterTag;
+        this.allowedTags = pAllowedTags;
+    }
+    
+    public List<TagKey<Item>> getAllowedTags() {
+        return this.allowedTags;
     }
     
     public Container getContainer() {

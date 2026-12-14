@@ -158,7 +158,7 @@ public class StorageScreen extends AbstractContainerScreen<StorageMenu> {
                 && (pX < ((contentSlotLeftPos + StorageScreen.SLOT_SIZE) - 1));
         final boolean isMouseYOverSlot = (pY >= contentSlotToptPos)
                 && (pY < ((contentSlotToptPos + StorageScreen.SLOT_SIZE) - 1));
-        if (isMouseXOverSlot && isMouseYOverSlot) {
+        if (isMouseXOverSlot && isMouseYOverSlot && this.menu.getItems().get(StorageMenu.SLOT_UPGRADE).isEmpty()) {
             final Component textUpgrade = Component.translatable("container.upgrade.slot.empty")
                     .withStyle(ChatFormatting.GRAY);
             guiGraphics.setTooltipForNextFrame(this.font, textUpgrade, pX, pY);

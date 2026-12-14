@@ -4,6 +4,11 @@
     "#minecraft:enchantable/mining",
     "#minecraft:enchantable/fishing",
     "#minecraft:bundles",
-    "#neostorage:brushes"
+    "#neostorage:brushes",
+    "#neostorage:flint_and_steels",
+    "#neostorage:writable_books",
+    "#neostorage:written_books",
+    "#neostorage:carrot_on_a_sticks",
+    "#neostorage:warped_fungus_on_a_sticks"
   ]
 }
