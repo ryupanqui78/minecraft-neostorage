@@ -8,7 +8,7 @@
   "key": {
     "S": "minecraft:stone",
     "I": "minecraft:iron_ingot",
-    "@": "neostorage:weaponstorage1",
+    "@": { "neoforge:ingredient_type": "neostorage:empty_storage", "item": "neostorage:weaponstorage1" },
     "$": "minecraft:piston"
   },
   "result": {
