@@ -1,14 +1,17 @@
 package com.ryu.minecraft.mod.neoforge.neostorage.inventory;
 
 import java.util.List;
+import java.util.stream.IntStream;
 
 import com.ryu.minecraft.mod.neoforge.neostorage.blocks.entities.AbstractStorageBlockEntity;
 import com.ryu.minecraft.mod.neoforge.neostorage.client.gui.screens.inventory.StorageScreen;
 import com.ryu.minecraft.mod.neoforge.neostorage.helpers.StorageHelper;
 import com.ryu.minecraft.mod.neoforge.neostorage.inventory.data.StorageMenuData;
 import com.ryu.minecraft.mod.neoforge.neostorage.inventory.slots.UpgradeLevelSlot;
+import com.ryu.minecraft.mod.neoforge.neostorage.item.UpgradeLevelItem;
 import com.ryu.minecraft.mod.neoforge.neostorage.setup.SetupMenus;
 
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.Container;
@@ -16,6 +19,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ClickType;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
@@ -39,7 +43,8 @@ public class StorageMenu extends AbstractContainerMenu {
         
         @Override
         public boolean mayPlace(ItemStack pStack) {
-            return StorageMenu.this.isValidItem(pStack);
+            return (this.getContainerSlot() < StorageMenu.this.getUnlockedSlots())
+                    && StorageMenu.this.isValidItem(pStack);
         }
         
     }
@@ -59,14 +64,25 @@ public class StorageMenu extends AbstractContainerMenu {
     private static final int CONTENT_SLOT_START_POS_Y = 19;
     private static final int SIZE_SLOT = 18;
     
+    private static StorageMenuData createClientData(RegistryFriendlyByteBuf pExtraData) {
+        final TagKey<Item> filterTag = ItemTags.create(pExtraData.readResourceLocation());
+        final List<TagKey<Item>> allowedTags = pExtraData.readList(buf -> ItemTags.create(buf.readResourceLocation()));
+        return new StorageMenuData(new SimpleContainer(StorageMenu.NUMBER_SLOTS_CONTAINER),
+                new SimpleContainerData(StorageMenu.NUMBER_DATA_CONTAINER), filterTag, allowedTags);
+    }
+    
+    private static int getUpgradeLevelOf(ItemStack pStack) {
+        return pStack.getItem() instanceof final UpgradeLevelItem upgrade ? upgrade.getUpgradeLevel() : 0;
+    }
+    
     private final StorageMenuData data;
     
     private int currentTab = 0;
     
-    public StorageMenu(int pContainerId, Inventory pPlayerInventory) {
-        this(pContainerId, pPlayerInventory,
-                new StorageMenuData(new SimpleContainer(StorageMenu.NUMBER_SLOTS_CONTAINER),
-                        new SimpleContainerData(StorageMenu.NUMBER_DATA_CONTAINER), ItemTags.EQUIPPABLE_ENCHANTABLE));
+    private int replacementUpgradeLevel = 0;
+    
+    public StorageMenu(int pContainerId, Inventory pPlayerInventory, RegistryFriendlyByteBuf pExtraData) {
+        this(pContainerId, pPlayerInventory, StorageMenu.createClientData(pExtraData));
     }
     
     public StorageMenu(int pContainerId, Inventory pInventory, StorageMenuData menuData) {
@@ -89,11 +105,44 @@ public class StorageMenu extends AbstractContainerMenu {
             }
         }
         this.addSlot(new UpgradeLevelSlot(menuData.getContainer(), StorageMenu.SLOT_UPGRADE,
-                StorageScreen.POS_UPGRADE_SLOT_LEFT + 1, StorageScreen.POS_UPGRADE_SLOT_TOP + 1, 1));
+                StorageScreen.POS_UPGRADE_SLOT_LEFT + 1, StorageScreen.POS_UPGRADE_SLOT_TOP + 1,
+                () -> this.canChangeUpgradeTo(this.replacementUpgradeLevel),
+                stack -> this.canChangeUpgradeTo(StorageMenu.getUpgradeLevelOf(stack))));
         StorageHelper.addDefaultInventorySlots(pInventory, StorageMenu.CONTENT_SLOT_START_POS_X, 201, 143,
                 this::addSlot);
         
         this.addDataSlots(this.data.getData());
+    }
+    
+    /**
+     * An upgrade can only be removed or replaced by a lower one while the tabs that would be locked are empty.
+     */
+    private boolean canChangeUpgradeTo(int pNewLevel) {
+        if (pNewLevel >= this.getUpgradeLevel()) {
+            return true;
+        }
+        final int firstLockedSlot = (this.getLevelSlot() + pNewLevel) * StorageMenu.NUMBER_SLOTS_BY_PAGE;
+        return IntStream.range(firstLockedSlot, StorageMenu.SLOT_UPGRADE)
+                .allMatch(slot -> this.data.getContainer().getItem(slot).isEmpty());
+    }
+    
+    @Override
+    public void clicked(int pSlotId, int pButton, ClickType pClickType, Player pPlayer) {
+        ItemStack replacement = ItemStack.EMPTY;
+        if (pSlotId == StorageMenu.SLOT_UPGRADE) {
+            if (pClickType == ClickType.PICKUP) {
+                replacement = this.getCarried();
+            } else if ((pClickType == ClickType.SWAP)
+                    && (((pButton >= 0) && (pButton < 9)) || (pButton == Inventory.SLOT_OFFHAND))) {
+                replacement = pPlayer.getInventory().getItem(pButton);
+            }
+        }
+        this.replacementUpgradeLevel = StorageMenu.getUpgradeLevelOf(replacement);
+        try {
+            super.clicked(pSlotId, pButton, pClickType, pPlayer);
+        } finally {
+            this.replacementUpgradeLevel = 0;
+        }
     }
     
     public Container getContainer() {
@@ -101,11 +150,15 @@ public class StorageMenu extends AbstractContainerMenu {
     }
     
     public int getCurrentTab() {
-        return this.currentTab;
+        return Math.clamp(this.currentTab, 0, (this.getLevelSlot() + this.getUpgradeLevel()) - 1);
     }
     
     public int getLevelSlot() {
         return this.data.getLevelSlots();
+    }
+    
+    private int getUnlockedSlots() {
+        return (this.getLevelSlot() + this.getUpgradeLevel()) * StorageMenu.NUMBER_SLOTS_BY_PAGE;
     }
     
     public int getUpgradeLevel() {
@@ -113,17 +166,12 @@ public class StorageMenu extends AbstractContainerMenu {
     }
     
     protected boolean isValidItem(ItemStack pStack) {
-        boolean isValid = false;
-        if (this.data.getContainer().isEmpty()) {
-            isValid = pStack.is(this.data.getFilterTag());
-        } else if (this.data.getContainer() instanceof final AbstractStorageBlockEntity be) {
-            final List<TagKey<Item>> listTags = be.getCurrentTagKeys();
-            isValid = listTags.stream().anyMatch(pStack::is);
-            if (!isValid && (listTags.size() < be.getLevelSlots())) {
-                isValid = pStack.is(this.data.getFilterTag());
-            }
-        }
-        return isValid;
+        final Container container = this.data.getContainer();
+        final List<TagKey<Item>> currentTags = container instanceof final AbstractStorageBlockEntity be
+                ? be.getCurrentTagKeys()
+                : AbstractStorageBlockEntity.findTagKeys(container, this.data.getAllowedTags());
+        return AbstractStorageBlockEntity.matchesFilter(currentTags, pStack, this.data.getFilterTag(),
+                this.getLevelSlot());
     }
     
     @Override
@@ -140,9 +188,8 @@ public class StorageMenu extends AbstractContainerMenu {
                 return ItemStack.EMPTY;
             }
         } else {
-            final int currentMaxSlots = StorageMenu.NUMBER_SLOTS_BY_PAGE * this.data.getLevelSlots();
-            if (!(this.moveItemStackTo(itemstack1, 0, currentMaxSlots, false) || this.moveItemStackTo(itemstack1,
-                    StorageMenu.NUMBER_SLOTS_CONTAINER - 1, StorageMenu.NUMBER_SLOTS_CONTAINER, false))) {
+            if (!(this.moveItemStackTo(itemstack1, 0, this.getUnlockedSlots(), false) || this.moveItemStackTo(
+                    itemstack1, StorageMenu.NUMBER_SLOTS_CONTAINER - 1, StorageMenu.NUMBER_SLOTS_CONTAINER, false))) {
                 return ItemStack.EMPTY;
             }
         }

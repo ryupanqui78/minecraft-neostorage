@@ -8,7 +8,7 @@
   "key": {
     "B": "minecraft:blackstone",
     "C": "minecraft:copper_ingot",
-    "@": "neostorage:armorstorage1",
+    "@": { "neoforge:ingredient_type": "neostorage:empty_storage", "item": "neostorage:armorstorage1" },
     "$": "minecraft:piston"
   },
   "result": {
