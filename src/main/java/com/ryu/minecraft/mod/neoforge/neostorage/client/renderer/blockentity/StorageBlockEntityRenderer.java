@@ -5,6 +5,7 @@ import java.util.List;
 import org.joml.Vector3f;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.ryu.minecraft.mod.neoforge.neostorage.NeoStorageConfig;
 import com.ryu.minecraft.mod.neoforge.neostorage.blocks.AbstractStorageBlock;
 import com.ryu.minecraft.mod.neoforge.neostorage.blocks.entities.AbstractStorageBlockEntity;
 import com.ryu.minecraft.mod.neoforge.neostorage.helpers.StorageHelper;
@@ -33,6 +34,11 @@ public class StorageBlockEntityRenderer<T extends AbstractStorageBlockEntity> im
     
     public StorageBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
         this.font = ctx.getFont();
+    }
+    
+    @Override
+    public int getViewDistance() {
+        return NeoStorageConfig.MAX_RENDER_DISTANCE.get();
     }
     
     @Override
@@ -88,8 +94,8 @@ public class StorageBlockEntityRenderer<T extends AbstractStorageBlockEntity> im
     
     private void render2Slot(T pBlockEntity, List<ItemStored> pItemsStored, PoseStack pPoseStack, MultiBufferSource pBuffer, int combinedLightIn) {
         final float maxTextScale = 0.09f;
-        final RendererItemData itemData = new RendererItemData(combinedLightIn, true, maxTextScale,
-                pBlockEntity.getLevel());
+        final RendererItemData itemData = new RendererItemData(combinedLightIn, NeoStorageConfig.SHOW_COUNT.get(),
+                maxTextScale, pBlockEntity.getLevel());
         
         this.renderSlotItem(pItemsStored.get(0), new Vector3f(0.5f, 0.80f, 0.0005f), pPoseStack, pBuffer, itemData);
         if (pItemsStored.size() > 1) {
@@ -99,8 +105,8 @@ public class StorageBlockEntityRenderer<T extends AbstractStorageBlockEntity> im
     
     private void render3Slot(T pBlockEntity, List<ItemStored> pItemsStored, PoseStack pPoseStack, MultiBufferSource pBuffer, int combinedLightIn) {
         final float maxTextScale = 0.08f;
-        final RendererItemData itemData = new RendererItemData(combinedLightIn, true, maxTextScale,
-                pBlockEntity.getLevel());
+        final RendererItemData itemData = new RendererItemData(combinedLightIn, NeoStorageConfig.SHOW_COUNT.get(),
+                maxTextScale, pBlockEntity.getLevel());
         
         this.renderSlotItem(pItemsStored.get(0), new Vector3f(0.5f, 0.80f, 0.0005f), pPoseStack, pBuffer, itemData);
         if (pItemsStored.size() > 1) {
@@ -115,8 +121,8 @@ public class StorageBlockEntityRenderer<T extends AbstractStorageBlockEntity> im
     
     private void render4Slot(T pBlockEntity, List<ItemStored> pItemsStored, PoseStack pPoseStack, MultiBufferSource pBuffer, int combinedLightIn) {
         final float maxTextScale = 0.07f;
-        final RendererItemData itemData = new RendererItemData(combinedLightIn, true, maxTextScale,
-                pBlockEntity.getLevel());
+        final RendererItemData itemData = new RendererItemData(combinedLightIn, NeoStorageConfig.SHOW_COUNT.get(),
+                maxTextScale, pBlockEntity.getLevel());
         
         this.renderSlotItem(pItemsStored.get(0), new Vector3f(0.25f, 0.80f, 0.0005f), pPoseStack, pBuffer, itemData);
         if (pItemsStored.size() > 1) {
