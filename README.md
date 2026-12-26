@@ -1,6 +1,6 @@
 # Neo Storage
 
-This mod adds blocks to storage, the items that can be storage are usually tools, armors, discs and enchanted books, as they are stored one per slot.
+This mod adds blocks to storage, the items that can be stored are armors, tools, weapons and other utility items, which are stored one per slot.
 
 This is my own version to store this kind of items, as I do not found an easy way to store single items and have access to them directly. I will adding more storage types with the time.
 

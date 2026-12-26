@@ -17,6 +17,7 @@
  - Fixing the item filter of the storage screen on the client.
  - Fixing the upgrade tooltip shown over a filled upgrade slot.
  - Fixing the empty view when clicking above the first tab.
+ - Fixing tooltips.
 0.9.7-1.21.8
  - Adding Upgrade item.
  - Adding upgrade item into storage.

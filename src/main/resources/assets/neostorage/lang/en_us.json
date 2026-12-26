@@ -20,7 +20,7 @@
   
   "item.neostorage.neotool": "NeoTool item",
   "item.neostorage.upgrade_copper": "Upgrade Copper level",
-  "item.neostorage.upgrade_level.tooltip": "Increase the number of slots by ",
+  "item.neostorage.upgrade_level.tooltip": "Adds extra tabs: %s",
   "item.neostorage.upgrade_emerald": "Upgrade Emerald level",
   "item.neostorage.upgrade_iron": "Upgrade Iron level",
   

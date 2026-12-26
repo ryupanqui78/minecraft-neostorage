@@ -24,8 +24,8 @@ public class UpgradeLevelItem extends Item {
     
     @Override
     public void appendHoverText(ItemStack pStack, TooltipContext pContext, TooltipDisplay pTooltipDisplay, Consumer<Component> pTooltip, TooltipFlag pTooltipFlag) {
-        pTooltip.accept(Component.translatable("item.neostorage.upgrade_level.tooltip")
-                .append(Component.literal((this.getUpgradeLevel() + 1) + "")).withStyle(ChatFormatting.GRAY));
+        pTooltip.accept(Component.translatable("item.neostorage.upgrade_level.tooltip", this.getUpgradeLevel())
+                .withStyle(ChatFormatting.GRAY));
     }
     
     public int getUpgradeLevel() {

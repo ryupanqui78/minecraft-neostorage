@@ -18,7 +18,7 @@
   "container.upgrade.slot.empty": "Agrega un ítem de mejora de nivel",
   "item.neostorage.neotool": "Ítem NeoTool",
   "item.neostorage.upgrade_copper": "Mejora de nivel de Cobre",
-  "item.neostorage.upgrade_level.tooltip": "Aumenta la cantidad de espacios en ",
+  "item.neostorage.upgrade_level.tooltip": "Agrega pestañas adicionales: %s",
   "item.neostorage.upgrade_emerald": "Mejora de nivel de Esmeralda",
   "item.neostorage.upgrade_iron": "Mejora de nivel de Hierro",
   "itemGroup.neostorage.neostorage": "Ítems de Neo Storage",
