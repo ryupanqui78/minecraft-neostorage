@@ -9,7 +9,7 @@
     "D": "minecraft:diorite",
     "A": "minecraft:andesite",
     "C": "minecraft:copper_ingot",
-    "@": "neostorage:toolstorage1",
+    "@": { "neoforge:ingredient_type": "neostorage:empty_storage", "item": "neostorage:toolstorage1" },
     "$": "minecraft:piston"
   },
   "result": {

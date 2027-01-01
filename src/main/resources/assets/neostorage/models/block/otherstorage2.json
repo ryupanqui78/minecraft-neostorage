@@ -1,6 +1,9 @@
 {
-  "parent": "neostorage:block/otherstorage1",
+  "parent": "neostorage:block/storage_base_2",
   "textures": {
-    "front": "neostorage:block/otherstorage_front2"
+    "bottom": "neostorage:block/other_storage_bottom",
+    "front": "neostorage:block/other_storage_front_2",
+    "side": "neostorage:block/other_storage_side",
+    "top": "neostorage:block/other_storage_top"
   }
 }

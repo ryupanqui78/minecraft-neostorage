@@ -1,5 +1,29 @@
+0.6.8-1.21.5
+ - Redesigning storage block textures.
+ - Adding fill/remove storage with item stack when right click.
+ - Adding hopper support for the storage blocks.
+ - Blocking the upgrade removal while the extra tabs hold items.
+ - Keeping the content with Silk Touch and showing it in the item tooltip.
+ - Keeping the custom name of a renamed storage.
+ - Requiring empty storages to craft the storages of more types.
+ - Adding settings to show the item count and limit the render distance.
+ - Adding written books, carrot on a stick and warped fungus on a stick into Tool Storage.
+ - Moving flint and steel and book and quill into Tool Storage.
+ - Renaming Storage to Utility Storage.
+ - Redesigning Armor and Weapon storage textures.
+ - Adding Spanish (Mexico) translation.
+ - Fixing shift click not using the tabs added by an upgrade.
+ - Fixing the item filter of the storage screen on the client.
+ - Fixing the upgrade tooltip shown over a filled upgrade slot.
+ - Fixing the empty view when clicking above the first tab.
+ - Fixing tooltips.
 0.6.7-1.21.5
  - Adding Upgrade item.
+ - Adding upgrade item into storage.
+ - Adding additional slots for Storage when use Upgrade.
+ - Fixing issue with count render in storage block.
+ - Adding 3d model for storage block.
+ - Fix initial storage count and mining block.
 0.6.6-1.21.5
  - Adding Armor Storage block.
  - Adding Wolf and Horse armor into Armor Storage.

@@ -1,7 +1,9 @@
 {
-  "credit": "Made with Blockbench",
-  "parent": "neostorage:block/toolstorage1",
+  "parent": "neostorage:block/storage_base_2",
   "textures": {
-    "front": "neostorage:block/toolstorage_front2"
+    "bottom": "neostorage:block/tool_storage_bottom",
+    "front": "neostorage:block/tool_storage_front_2",
+    "side": "neostorage:block/tool_storage_side",
+    "top": "neostorage:block/tool_storage_top"
   }
 }
